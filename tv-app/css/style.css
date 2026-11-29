@@ -1,0 +1,171 @@
+/* Sport TV – projekt pod 1920x1080; 1rem = 10px przy 1920 px szerokości. */
+html { font-size: 0.5208333vw; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0b0d12; color: #eef1f6;
+    font-family: "SamsungOne", "Samsung Sans", "Roboto", "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+#app { position: relative; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+/* ---------- Pasek górny ---------- */
+#topbar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    height: 9rem; padding: 0 8rem;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+}
+.brand { font-size: 3.2rem; font-weight: 800; letter-spacing: 0.4rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.brand-dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #e5484d; margin-right: 1.4rem; box-shadow: 0 0 2rem #e5484d; }
+.brand-tv { color: #e5484d; margin-left: 0.6rem; }
+.brand.big { font-size: 7rem; margin-bottom: 5rem; }
+.brand.big .brand-dot { width: 3rem; height: 3rem; margin-right: 2.4rem; }
+#status { -webkit-flex: 1; flex: 1; text-align: right; padding-right: 4rem; font-size: 2rem; color: #8b93a3; }
+#clock { font-size: 3.2rem; font-weight: 300; letter-spacing: 0.1rem; }
+
+/* ---------- Hero (podgląd zaznaczonego wydarzenia) ---------- */
+#hero { position: absolute; top: 0; left: 0; right: 0; height: 52rem; overflow: hidden; }
+#hero-bg {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: #1a2a1d;
+    -webkit-transition: background-color 0.4s ease; transition: background-color 0.4s ease;
+}
+#hero-bg:after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: -webkit-linear-gradient(top, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.1) 35%, #0b0d12 100%);
+    background: linear-gradient(to bottom, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.1) 35%, #0b0d12 100%);
+}
+.hero-content { position: absolute; left: 8rem; right: 8rem; top: 13rem; }
+.pill {
+    display: inline-block; padding: 0.7rem 2rem; border-radius: 10rem;
+    font-size: 2rem; font-weight: 700; letter-spacing: 0.15rem; text-transform: uppercase;
+    background: #46a758; color: #0b0d12;
+}
+#hero-match {
+    margin-top: 3.5rem; height: 20rem;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+}
+.hero-team { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; max-width: 76rem; }
+.hero-team .avatar { width: 13rem; height: 13rem; font-size: 4.6rem; margin-right: 3rem; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.hero-team .tname { font-size: 5.6rem; font-weight: 800; line-height: 1.1; text-shadow: 0 0.4rem 2rem rgba(0,0,0,0.5); }
+.hero-vs { font-size: 3rem; font-weight: 300; color: #8b93a3; margin: 0 5rem; letter-spacing: 0.3rem; }
+.hero-hint { margin-top: 3rem; font-size: 2.2rem; color: #b8bfcc; }
+.key {
+    display: inline-block; min-width: 4rem; padding: 0.3rem 1.2rem; margin-right: 1rem;
+    border: 0.2rem solid rgba(255,255,255,0.5); border-radius: 0.8rem;
+    font-size: 1.8rem; font-weight: 700; text-align: center;
+}
+.key-red { background: #e5484d; border-color: #e5484d; color: #fff; }
+
+/* ---------- Awatary drużyn ---------- */
+.avatar {
+    border-radius: 50%; color: #fff; font-weight: 800; letter-spacing: 0.1rem;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    box-shadow: inset 0 -0.6rem 0 rgba(0,0,0,0.18);
+}
+
+/* ---------- Rzędy kategorii ---------- */
+#rows-viewport { position: absolute; top: 50rem; left: 0; right: 0; bottom: 0; overflow: hidden; }
+#rows { -webkit-transition: -webkit-transform 0.3s ease; transition: transform 0.3s ease; }
+.row { height: 30rem; padding-left: 8rem; }
+.row-title {
+    font-size: 2.6rem; font-weight: 700; height: 5.5rem; line-height: 5.5rem;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+    opacity: 0.6; -webkit-transition: opacity 0.2s; transition: opacity 0.2s;
+}
+.row.active .row-title { opacity: 1; }
+.row-title .bar { width: 0.6rem; height: 2.6rem; border-radius: 0.3rem; margin-right: 1.6rem; }
+.row-title .count { font-size: 2rem; font-weight: 400; color: #8b93a3; margin-left: 1.6rem; }
+.row-track {
+    white-space: nowrap; height: 24rem; padding-top: 1.5rem;
+    -webkit-transition: -webkit-transform 0.25s ease; transition: transform 0.25s ease;
+}
+
+/* ---------- Karty ---------- */
+.card {
+    display: inline-block; vertical-align: top; white-space: normal;
+    width: 38rem; height: 19rem; margin-right: 2.4rem; border-radius: 1.6rem;
+    background: #171b24; position: relative; overflow: hidden;
+    border: 0.3rem solid transparent;
+    -webkit-transition: -webkit-transform 0.18s ease, border-color 0.18s, background-color 0.18s;
+    transition: transform 0.18s ease, border-color 0.18s, background-color 0.18s;
+}
+.card .accent { position: absolute; left: 0; top: 0; bottom: 0; width: 0.8rem; }
+.card .teams { position: absolute; left: 3rem; right: 2.4rem; top: 2.4rem; }
+.card .team { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 6.4rem; }
+.card .team .avatar { width: 5.2rem; height: 5.2rem; font-size: 1.9rem; margin-right: 1.8rem; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.card .team .tname { font-size: 2.4rem; font-weight: 600; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card.single .team { height: 13rem; }
+.card.single .team .avatar { width: 8rem; height: 8rem; font-size: 2.8rem; }
+.card.single .team .tname { font-size: 3.2rem; font-weight: 800; }
+.card .play {
+    position: absolute; right: 2rem; bottom: 1.8rem; width: 5rem; height: 5rem; border-radius: 50%;
+    background: #fff; opacity: 0; -webkit-transform: scale(0.6); transform: scale(0.6);
+    -webkit-transition: all 0.18s; transition: all 0.18s;
+}
+.card .play:after {
+    content: ""; position: absolute; left: 2rem; top: 1.45rem;
+    border-left: 1.6rem solid #0b0d12; border-top: 1.05rem solid transparent; border-bottom: 1.05rem solid transparent;
+}
+.card.focused {
+    background: #232937; border-color: #fff;
+    -webkit-transform: scale(1.08); transform: scale(1.08);
+    box-shadow: 0 1.6rem 4rem rgba(0,0,0,0.6);
+}
+.card.focused .play { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+
+/* ---------- Odtwarzacz ---------- */
+#player { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 20; }
+#frame-holder, #frame-holder iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; background: #000; }
+#player-loader {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b0d12;
+    display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
+}
+#loader-title { margin-top: 4rem; font-size: 3.6rem; font-weight: 700; }
+#player-osd {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
+    -webkit-transition: opacity 0.4s; transition: opacity 0.4s;
+}
+#player-osd.off { opacity: 0; }
+.osd-top {
+    position: absolute; top: 0; left: 0; right: 0; padding: 5rem 8rem 9rem;
+    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+    background: -webkit-linear-gradient(top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+    background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0));
+}
+#osd-title { font-size: 4rem; font-weight: 800; margin-left: 3rem; -webkit-flex: 1; flex: 1; }
+#osd-pos { font-size: 2.2rem; color: #b8bfcc; }
+.osd-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 8rem 8rem 5rem;
+    font-size: 2.2rem; color: #dfe3ea;
+    background: -webkit-linear-gradient(bottom, rgba(0,0,0,0.85), rgba(0,0,0,0));
+    background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+}
+.osd-bottom > span { margin-right: 6rem; }
+
+/* ---------- Splash, spinner, toast ---------- */
+#splash {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: #0b0d12;
+    display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
+    -webkit-transition: opacity 0.5s; transition: opacity 0.5s;
+}
+#splash.fade { opacity: 0; }
+#splash-msg { margin-top: 4rem; font-size: 2.6rem; color: #8b93a3; text-align: center; max-width: 120rem; line-height: 1.4; }
+.spinner {
+    width: 8rem; height: 8rem; border-radius: 50%;
+    border: 0.7rem solid rgba(255,255,255,0.15); border-top-color: #e5484d;
+    -webkit-animation: spin 0.9s linear infinite; animation: spin 0.9s linear infinite;
+}
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+#toast {
+    position: absolute; left: 50%; top: 12rem; z-index: 60; max-width: 120rem;
+    -webkit-transform: translate(-50%, 3rem); transform: translate(-50%, 3rem);
+    padding: 2rem 4rem; border-radius: 1.2rem; background: #232937; font-size: 2.4rem;
+    opacity: 0; -webkit-transition: all 0.3s; transition: all 0.3s;
+}
+#toast.show { opacity: 1; -webkit-transform: translate(-50%, 0); transform: translate(-50%, 0); }

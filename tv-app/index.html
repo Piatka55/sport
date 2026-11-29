@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sport TV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Ekran główny -->
+        <section id="home">
+            <header id="topbar">
+                <div class="brand"><span class="brand-dot"></span>SPORT<span class="brand-tv">TV</span></div>
+                <div id="status"></div>
+                <div id="clock">--:--</div>
+            </header>
+
+            <div id="hero">
+                <div id="hero-bg"></div>
+                <div class="hero-content">
+                    <div id="hero-cat" class="pill">&nbsp;</div>
+                    <div id="hero-match">
+                        <div class="hero-team" id="hero-home"></div>
+                        <div class="hero-vs" id="hero-vs">VS</div>
+                        <div class="hero-team" id="hero-away"></div>
+                    </div>
+                    <div class="hero-hint"><span class="key">OK</span> Oglądaj</div>
+                </div>
+            </div>
+
+            <div id="rows-viewport">
+                <div id="rows"></div>
+            </div>
+        </section>
+
+        <!-- Odtwarzacz -->
+        <section id="player" class="hidden">
+            <div id="frame-holder"></div>
+            <div id="player-loader">
+                <div class="spinner"></div>
+                <div id="loader-title"></div>
+            </div>
+            <div id="player-osd">
+                <div class="osd-top">
+                    <div id="osd-cat" class="pill"></div>
+                    <div id="osd-title"></div>
+                    <div id="osd-pos"></div>
+                </div>
+                <div class="osd-bottom">
+                    <span><span class="key">CH ▲▼</span> Następne / poprzednie</span>
+                    <span><span class="key key-red">A</span> Otwórz w przeglądarce</span>
+                    <span><span class="key">↻</span> Wróć do listy</span>
+                </div>
+            </div>
+        </section>
+
+        <div id="splash">
+            <div class="brand big"><span class="brand-dot"></span>SPORT<span class="brand-tv">TV</span></div>
+            <div class="spinner"></div>
+            <div id="splash-msg">Pobieranie listy wydarzeń…</div>
+        </div>
+
+        <div id="toast"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
