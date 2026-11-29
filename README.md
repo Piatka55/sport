@@ -63,6 +63,10 @@ tizen install -n "Sport TV.wgt" -- tv-app
 
 ### Test w przeglądarce komputera
 
+Najprościej: **https://piatka55.github.io/sport/** (wymaga włączonego GitHub Pages: Settings → Pages → Branch `main`, folder `/ (root)`).
+
+Albo lokalnie:
+
 ```bash
 cd tv-app && python3 -m http.server 8000
 ```
