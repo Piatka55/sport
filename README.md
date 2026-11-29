@@ -10,7 +10,7 @@ Separator `;`, pierwsza linia to nagłówek:
 
 ```
 zdarzenie;link
-Legia Warszawa – Wieczysta Kraków;https://tomek_strona.cv/#AyGKPC6C
+Legia Warszawa – Wieczysta Kraków;https://twoja-strona.pl/#AyGKPC6C
 ```
 
 - Drużyny rozdziela półpauza ` – ` (aplikacja rozpozna też zwykły myślnik ` - `).
